@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Учебное бронирование мест в кинотеатре «Чудной гусь». Ночь саги «Сумерки»: четыре фильма, большой зал и выбор мест онлайн.">
+  <title>Чудной гусь — ночь «Сумерек»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Компактный SVG-спрайт: иконки не требуют сторонних библиотек. -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-goose" viewBox="0 0 48 48">
+      <path d="M8 34c6 2 13 1 18-3 3-2 4-6 3-9-1-3-4-4-6-2-2 2-1 5 1 6-4 3-10 4-16 2-3-1-5 1-4 3 1 1 2 2 4 3Z" fill="currentColor"/>
+      <path d="M25 19c-1-5 1-10 5-12 3-2 7 0 8 3 1 3-1 6-4 7l-6 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="m35 12 9 2-8 3" fill="#d5a4a4"/>
+      <path d="M11 37v4m13-5v5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="34" cy="10" r="1.2" fill="#101114"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 0 6.5 5h11A2.5 2.5 0 0 0 20 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 0-2.5 2.5h-11A2.5 2.5 0 0 0 4 16.5v-2a2.5 2.5 0 0 0 0-5v-2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7v2m0 2v2m0 2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 1.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 3-6.5 2L12 20.5 10 14l-6.5-2L10 9l2-6.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7L19 2Z" fill="currentColor"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 4.5v15m10-15v15M3 9h4m-4 6h4m10-6h4m-4 6h4" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M6 12V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V12M5 12h14v5H5zM7 17v3m10-3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 15.3A8 8 0 0 1 8.7 4.5 8.5 8.5 0 1 0 19.5 15.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="page-bg" id="page">
+    <header class="site-header">
+      <div class="wrap nav-shell">
+        <a class="brand" href="#top" aria-label="Чудной гусь — на главную">
+          <span class="brand-mark"><svg><use href="#i-goose"/></svg></span>
+          <span class="brand-name">Чудной гусь<span>КИНОКЛУБ</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#sessions">Фильмы</a>
+          <a href="#hall">Зал</a>
+          <a href="#my-bookings">Мои билеты</a>
+        </nav>
+        <a class="nav-cta" href="#sessions">Выбрать сеанс <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Специальный кинопоказ <span class="eyebrow-line"></span> 4 главы саги</p>
+          <h1>Почувствуй<br>ночь <em>«Сумерек».</em></h1>
+          <p class="hero-description">Туманный Форкс, лунный свет и история, которую хочется пересматривать. Выбирай фильм, занимай любимое кресло и оставайся в этой атмосфере чуть дольше.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#sessions">Выбрать фильм <svg><use href="#i-arrow"/></svg></a>
+            <a class="text-link" href="#hall">Посмотреть зал <span>↓</span></a>
+          </div>
+          <div class="hero-details">
+            <div class="detail-item"><svg><use href="#i-film"/></svg><span><strong>4 фильма</strong><small>одна большая история</small></span></div>
+            <span class="detail-divider"></span>
+            <div class="detail-item"><svg><use href="#i-seat"/></svg><span><strong>48 мест</strong><small>в уютном кинозале</small></span></div>
+            <span class="detail-divider"></span>
+            <div class="detail-item"><svg><use href="#i-moon"/></svg><span><strong>До поздней ночи</strong><small>режим киномарафона</small></span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Атмосферный вид туманного хвойного леса">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-photo-main"></div>
+          <div class="hero-photo-small"></div>
+          <div class="hero-note"><span class="note-star"><svg><use href="#i-sparkle"/></svg></span><span><small>ТВОЙ ВЕЧЕР</small><strong>Начинается здесь</strong></span></div>
+          <span class="hero-art-caption">FORKS · WASHINGTON</span>
+        </div>
+        <div class="hero-bottom-label"><span>01 / 04</span><span class="label-rule"></span><span>THE TWILIGHT SAGA NIGHT</span></div>
+      </section>
+
+      <section class="wrap content-section" id="sessions">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-eyebrow">Выбери свою историю</p>
+            <h2>Четыре фильма.<br><em>Один незабываемый вечер.</em></h2>
+          </div>
+          <p class="section-note">Выбери карточку — и мы покажем доступные места именно на этот сеанс.</p>
+        </div>
+        <div class="session-tabs" id="session-tabs" role="group" aria-label="Фильмы и сеансы"></div>
+      </section>
+
+      <section class="wrap content-section booking-section" aria-labelledby="booking-heading">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow section-eyebrow">Твой идеальный ракурс</p>
+            <h2 id="booking-heading">Выбери место <em>в зале.</em></h2>
+          </div>
+          <div class="booking-step"><span>02</span><span class="step-line"></span><small>БРОНИРОВАНИЕ</small></div>
+        </div>
+
+        <div class="booking-layout">
+          <div class="booking-main">
+            <section class="card filter-card" aria-labelledby="filters-title">
+              <div class="filter-heading">
+                <div><p class="eyebrow mini-eyebrow">Настройка поиска</p><h3 id="filters-title">Фильтры мест</h3></div>
+                <button id="filter-reset" class="quiet-button" type="button">Сбросить <svg><use href="#i-close"/></svg></button>
+              </div>
+              <div class="filters-grid">
+                <label class="field">
+                  <span class="field-label">Максимальная цена</span>
+                  <span class="select-wrap">
+                    <select id="filter-price" class="select">
+                      <option value="">Любая цена</option>
+                      <option value="450">До 450 ₽</option>
+                      <option value="490">До 490 ₽</option>
+                      <option value="540">До 540 ₽</option>
+                      <option value="590">До 590 ₽</option>
+                    </select>
+                  </span>
+                </label>
+                <label class="check-field">
+                  <input type="checkbox" id="filter-free">
+                  <span class="custom-check"><svg><use href="#i-check"/></svg></span>
+                  <span>Показывать только свободные</span>
+                </label>
+              </div>
+              <div class="filter-bottom"><p class="count-line" id="visible-count" aria-live="polite"></p><p class="hint filter-message" id="filter-message" hidden></p></div>
+            </section>
+
+            <section class="card hall-card" id="hall" aria-labelledby="hall-title">
+              <div class="hall-heading">
+                <div><p class="eyebrow mini-eyebrow">План кинозала</p><h3 id="hall-title">Выбери кресла</h3></div>
+                <span class="hall-capacity"><span class="live-dot"></span> 48 мест</span>
+              </div>
+              <div class="screen-wrap">
+                <div class="screen" id="screen-backdrop">
+                  <div class="screen-lights"></div>
+                  <div class="screen-content"><span class="screen-overline">СЕЙЧАС НА ЭКРАНЕ</span><strong id="screen-title">Сумерки</strong><span class="screen-rule"></span></div>
+                  <span class="screen-corner screen-corner-left"></span><span class="screen-corner screen-corner-right"></span>
+                </div>
+                <span class="screen-caption">ЭКРАН · ВИД СО СТОРОНЫ ЗРИТЕЛЕЙ</span>
+              </div>
+              <div class="hall-grid" id="hall-grid" role="group" aria-label="Места на схеме зала"></div>
+              <p class="hint hall-empty" id="hall-empty" hidden>По выбранным фильтрам ничего не найдено. Попробуй изменить условия.</p>
+              <div class="hall-footer">
+                <ul class="legend" aria-label="Обозначения мест">
+                  <li><span class="swatch is-free"></span>Свободно</li>
+                  <li><span class="swatch is-selected"></span>Выбрано</li>
+                  <li><span class="swatch is-occupied"></span>Занято</li>
+                </ul>
+                <p class="hall-tip"><svg><use href="#i-sparkle"/></svg> Нажми на кресло, чтобы выбрать его</p>
+              </div>
+            </section>
+
+            <details class="card seat-list-card">
+              <summary><span><svg><use href="#i-seat"/></svg> Список мест</span><span class="summary-hint">Альтернативный способ выбора <b>＋</b></span></summary>
+              <ul id="seat-list" class="seat-list"></ul>
+              <p class="hint hall-empty" id="list-empty" hidden>По выбранным фильтрам ничего не найдено.</p>
+            </details>
+          </div>
+
+          <aside class="booking-side">
+            <section class="card selection-card" id="selection" aria-labelledby="selection-title">
+              <div class="card-topline"><p class="eyebrow mini-eyebrow">Шаг 02 / 03</p><span class="selection-icon"><svg><use href="#i-ticket"/></svg></span></div>
+              <h3 id="selection-title">Твой билет</h3>
+              <p class="selection-meta" id="selection-meta">17:30 · Сумерки · 2008</p>
+              <div class="selection-separator"></div>
+              <div id="selection-content" class="selection-content" aria-live="polite"><div class="empty-selection"><span class="empty-seat"><svg><use href="#i-seat"/></svg></span><p>Пока ни одного места.<br><small>Выбери кресла на схеме зала.</small></p></div></div>
+              <p class="alert" id="confirm-error" role="alert" hidden tabindex="-1"></p>
+              <p class="ok" id="confirm-success" role="status" hidden></p>
+              <button id="confirm-btn" class="button button-primary button-block" type="button">Подтвердить бронь <svg><use href="#i-arrow"/></svg></button>
+              <p class="demo-note"><svg><use href="#i-sparkle"/></svg> Учебное демо · оплата не требуется</p>
+            </section>
+
+            <section class="card bookings-card" id="my-bookings" aria-labelledby="bookings-title">
+              <div class="bookings-heading"><div><p class="eyebrow mini-eyebrow">Личный кабинет</p><h3 id="bookings-title">Мои билеты</h3></div><span class="ticket-stack"><svg><use href="#i-ticket"/></svg></span></div>
+              <div id="bookings-list"><p class="empty-bookings">Здесь появятся твои забронированные места.</p></div>
+              <div id="reset-panel" class="reset-panel"><button id="reset-demo" class="quiet-button" type="button">Сбросить демо</button></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand footer-brand" href="#top"><span class="brand-mark"><svg><use href="#i-goose"/></svg></span><span class="brand-name">Чудной гусь<span>КИНОКЛУБ</span></span></a>
+        <p>Ночь саги «Сумерки» · Учебный проект</p>
+        <p class="photo-credit">Фото-превью: <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash License</a></p>
+        <span class="footer-year">© 2026</span>
+      </div>
+    </footer>
+
+    <div class="mobile-bar" id="mobile-bar" hidden>
+      <div class="mobile-bar-inner">
+        <div><p class="mobile-count" id="mobile-count"></p><p class="mobile-total" id="mobile-total"></p></div>
+        <button type="button" class="button button-primary" id="mobile-confirm">Подтвердить <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
